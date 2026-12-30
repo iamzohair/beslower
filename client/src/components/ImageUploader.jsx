@@ -4,9 +4,9 @@ export default function ImageUploader({ items, setItems, onError }) {
   const add = (e) => {
     const files = [...e.target.files];
     e.target.value = '';
-    const good = files.filter((f) => /^image\/(jpeg|png|webp)$/.test(f.type) && f.size <= 5 * 1024 * 1024);
+    const good = files.filter((f) => /^image\/(jpeg|png|webp)$/.test(f.type) && f.size <= 4 * 1024 * 1024);
     const room = 5 - items.length;
-    onError(good.length < files.length || good.length > room ? 'Up to 5 images (JPG, PNG, WebP), 5 MB each. Extra or unsupported files were skipped.' : '');
+    onError(good.length < files.length || good.length > room ? 'Up to 5 images (JPG, PNG, WebP), 4 MB each. Extra or unsupported files were skipped.' : '');
     setItems([...items, ...good.slice(0, room).map((file) => ({ file, url: URL.createObjectURL(file) }))]);
   };
   const move = (from, to) => {

@@ -10,8 +10,8 @@ export default function PackUploader({ slots, setSlots, onError }) {
     const file = e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
-      onError('Use a JPG, PNG or WebP image up to 5 MB.');
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 4 * 1024 * 1024) {
+      onError('Use a JPG, PNG or WebP image up to 4 MB.');
       return;
     }
     onError('');

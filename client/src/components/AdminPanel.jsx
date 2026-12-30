@@ -76,9 +76,11 @@ export default function AdminPanel({ navigate }) {
     setBusy(true); setMessage('');
     let uploaded = [];
     try {
-      const data = new FormData();
-      shots.filter((i) => i.file).forEach((i) => data.append('images', i.file));
-      if (data.has('images')) uploaded = (await api('/uploads', { method: 'POST', body: data, token })).images;
+      for (const item of shots.filter((i) => i.file)) {
+        const data = new FormData();
+        data.append('images', item.file);
+        uploaded.push(...(await api('/uploads', { method: 'POST', body: data, token })).images);
+      }
       let next = 0;
       const images = shots.map((i) => (i.file ? uploaded[next++].url : i.url));
       await api(editing ? `/skins/${editing}` : '/skins', { method: editing ? 'PUT' : 'POST', body: { ...form, images }, token });

@@ -1,8 +1,7 @@
-// localhost is a fallback for development only, never for the deployed site
-const BASE = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000' : '')).replace(/\/+$/, '');
+// Production is same-origin (/api). VITE_API_URL only matters in local development.
+const BASE = import.meta.env.DEV ? (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/+$/, '') : '';
 
 export async function api(path, { method = 'GET', body, token, signal } = {}) {
-  if (!BASE) throw new Error('VITE_API_URL is not set for this build.');
   const form = body instanceof FormData;
   const response = await fetch(`${BASE}/api${path}`, {
     method,

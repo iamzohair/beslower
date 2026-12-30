@@ -7,7 +7,7 @@ const router = Router();
 const types = ['image/jpeg', 'image/png', 'image/webp'];
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024, files: 5 },
+  limits: { fileSize: 4 * 1024 * 1024, files: 5 },
   fileFilter: (req, file, done) => {
     if (types.includes(file.mimetype)) return done(null, true);
     return done(Object.assign(new Error('Use JPG, PNG or WebP images.'), { status: 415 }));

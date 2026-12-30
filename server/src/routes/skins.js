@@ -78,7 +78,7 @@ router.get('/counts', async (req, res) => {
 router.get('/:id', async (req, res) => res.json(await find(req.params.id)));
 
 const visitorHash = (req) => {
-  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const ip = String(req.headers['x-nf-client-connection-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   return createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY)
     .update(`${ip}|${req.headers['user-agent'] || ''}`)
     .digest('hex');
