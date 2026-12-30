@@ -4,7 +4,10 @@ import app from '../../server/src/app.js';
 const run = serverless(app);
 
 export const handler = (event, context) => {
-  // The rewrite can hand over either path form; Express only knows /api/...
-  const path = event.path.replace(/^\/\.netlify\/functions\/api/, '/api');
+  const rawPath = event.path || event.rawUrl || '/';
+  const path = rawPath.startsWith('/api')
+    ? rawPath
+    : rawPath.replace(/^\/\.netlify\/functions\/api/, '/api');
+
   return run({ ...event, path }, context);
 };
