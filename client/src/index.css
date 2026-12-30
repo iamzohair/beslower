@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-cream font-sans text-ink antialiased; }
+:focus-visible { outline: 2px solid #a81f48; outline-offset: 3px; }
+
+@layer base {
+  h1, h2, h3 { @apply font-display; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-2xl border border-pink/40 bg-white/80 px-4 py-2.5 text-sm text-ink placeholder:text-soft; }
+  .glass {
+    @apply relative isolate overflow-hidden rounded-3xl border border-pink/30 shadow-glow;
+    background: rgba(255, 250, 251, 0.72);
+    -webkit-backdrop-filter: blur(26px);
+    backdrop-filter: blur(26px);
+  }
+  .glass::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500;
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(255, 117, 143, 0.22), transparent 65%);
+  }
+  .glass:hover::before, .glass:focus-within::before { @apply opacity-100; }
+  .text-gradient { @apply bg-clip-text text-transparent; background-image: linear-gradient(100deg, #4a1c2c 20%, #d6336c); }
+  .btn-pink { @apply inline-flex items-center gap-2 rounded-full bg-pink px-6 py-3 text-sm font-semibold text-ink shadow-glow transition hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tilt { transition: transform 0.25s ease-out; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .tilt:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .tilt::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 opacity-0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  }
+  .tilt:hover::after { animation: shine 0.9s ease-out; }
+}
+@keyframes shine { from { left: -50%; opacity: 1; } to { left: 130%; opacity: 1; } }
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+.shimmer {
+  background: linear-gradient(100deg, #a81f48 35%, #ff758f 50%, #a81f48 65%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 117, 143, 0.45));
+}
+@media (prefers-reduced-motion: no-preference) { .shimmer { animation: sweep 3.5s linear infinite; } }
+@keyframes sweep { from { background-position: 100% 0; } to { background-position: -66.6% 0; } }
+
+/* Toasts sit just under the corner menu, above the hero badge */
+:root { --toast-top: 68px; }
+
+/* Page scrollbar hidden; wheel, touch and keyboard scrolling are unaffected */
+html, body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+.marquee { animation: marquee 60s linear infinite; will-change: transform; }
+.marquee-reverse { animation-direction: reverse; }
+@keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
